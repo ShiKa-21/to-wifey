@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 1st Monthsary 🤍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf8f2;
+      --parchment: #f5ede0;
+      --blush: #e8c4c4;
+      --rose: #c97b7b;
+      --deep: #5c3535;
+      --ink: #3a2020;
+      --muted: #8a6060;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Soft background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(232,196,196,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(201,123,123,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 10%, rgba(245,237,224,0.5) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 580px;
+      padding: 2rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide 1 */
+    .big-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Slide 2 */
+    .medium-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    .heart-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      font-size: 18px;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.08); opacity: 0.8; }
+    }
+
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--deep);
+      color: var(--cream);
+      border: none;
+      border-radius: 100px;
+      padding: 13px 32px;
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(92,53,53,0.18);
+    }
+
+    .btn:hover {
+      background: var(--rose);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(92,53,53,0.22);
+    }
+
+    .btn:active { transform: scale(0.97) translateY(0); }
+
+    /* Letter slide */
+    .letter-wrap {
+      width: 100%;
+      position: relative;
+    }
+
+    .letter-wrap::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 8px;
+      right: -8px; bottom: -8px;
+      background: var(--blush);
+      border-radius: 4px;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      border-radius: 4px;
+      padding: 2.5rem 2.25rem 2rem;
+      text-align: left;
+      border: 1px solid rgba(201,123,123,0.15);
+    }
+
+    .letter-stamp {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1.5rem;
+    }
+
+    .stamp {
+      width: 48px;
+      height: 58px;
+      border: 2px solid var(--blush);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--rose);
+      position: relative;
+    }
+
+    .stamp::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed var(--blush);
+      border-radius: 1px;
+    }
+
+    .letter-salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 1.2rem;
+    }
+
+    .letter-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #4a3535;
+      font-weight: 300;
+    }
+
+    .letter-body p { margin-bottom: 1.1rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .letter-closing {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(201,123,123,0.2);
+    }
+
+    .letter-closing-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--deep);
+      font-style: italic;
+    }
+
+    .letter-sig {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--rose);
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+
+    /* Divider line */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--blush);
+      margin: 1.2rem auto;
+    }
+
+    /* Floating hearts */
+    #fhearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 99;
+    }
+
+    .fh {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear forwards;
+      opacity: 0.7;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(-8deg) scale(1); opacity: 0.8; }
+      50%  { transform: translateY(-50vh) rotate(8deg) scale(1.05); }
+      100% { transform: translateY(-110vh) rotate(-5deg) scale(0.9); opacity: 0; }
+    }
+
+    /* Decorative petal marks */
+    .petal-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--blush);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide-1">
+    <div class="petal-mark">✦ for you ✦</div>
+    <div class="big-greeting">Hi Wifey!</div>
+    <div class="divider"></div>
+    <div class="tagline">A little something just for you</div>
+    <button class="btn" onclick="goTo(2)">Continue ›</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide-2">
+    <div class="heart-row">🤍 🤍 🤍</div>
+    <div class="medium-text">"In every moment, near or far,<br>You’re my wish, my lucky star.<br>Through every smile, through every day,<br>My heart is yours in every way."</div>
+    <div class="divider"></div>
+    <div class="tagline">From your Hubby, with love</div>
+    <button class="btn" onclick="goTo(3)">Open it ›</button>
+  </div>
+
+  <!-- Slide 3 — Letter -->
+  <div class="slide" id="slide-3">
+    <div class="letter-wrap">
+      <div class="letter-card">
+        <div class="letter-stamp">
+          <div class="stamp">🤍</div>
+        </div>
+
+        <div class="letter-salutation">My Wifey,</div>
+
+        <div class="letter-body">
+          <p>Happy 1st monthsary. It's only been a month, but somehow it already feels like you've become such an important part of my life. In just a short time, you've given me so many reasons to smile, so many moments I keep replaying in my head, and a kind of happiness I didn't expect to feel this deeply.</p>
+          <p>I appreciate the little things about you the way you talk, the way you laugh, the way you make even the simplest moments feel special. Being with you feels natural, like I don't have to pretend or try too hard. I can just be me, and that means a lot.</p>
+          <p>This first month is just the beginning of our story, and I'm excited for everything that's still ahead of us the memories we'll create, the challenges we'll overcome, and the love we'll continue to grow. I promise to keep choosing you, to keep caring for you, and to keep putting effort into what we have.</p>
+          <p>Thank you for being you, and for letting me be part of your life. I'm really lucky to have you.</p>
+        </div>
+
+        <div class="letter-closing">
+          <div class="letter-closing-line">Happy Monthsary, My Wifey. 🤍</div>
+          <div class="letter-sig">Yours Always, Hubby.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="fhearts"></div>
+
+<script>
+  function goTo(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    const next = document.getElementById('slide-' + n);
+    next.classList.add('active');
+    if (n === 3) launchHearts();
+  }
+
+  function launchHearts() {
+    const container = document.getElementById('fhearts');
+    let count = 0;
+    const sizes = [14, 16, 18, 20, 22];
+    const interval = setInterval(() => {
+      const el = document.createElement('div');
+      el.className = 'fh';
+      el.textContent = '🤍';
+      el.style.left = (Math.random() * 95) + '%';
+      el.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)] + 'px';
+      el.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+      el.style.animationDelay = (Math.random() * 0.4) + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+      count++;
+      if (count >= 30) clearInterval(interval);
+    }, 160);
+  }
+</script>
+</body>
+</html>
